@@ -34,26 +34,34 @@ The app will be available at [http://localhost:5173](http://localhost:5173).
 - **Copy messages** — one-click copy on any assistant message
 - **Auto-scroll** — follows streaming output smoothly
 
+- **Settings** — temperature, top-p, answer length, system prompt and display options
+- **Shortcuts** — `Ctrl+K` new chat, `Ctrl+B` sidebar, `Ctrl+,` settings
+
+## Desktop app
+
+OllaDesk also runs as a desktop app through [Tauri](https://tauri.app). You need Rust installed.
+
+```bash
+npm run tauri:dev      # try it
+npm run tauri:build    # build an installer
+```
+
+Tagged versions are built for Windows, macOS and Linux by GitHub Actions. See [RELEASING.md](RELEASING.md).
+
 ## Architecture
 
 ```
 src/
 ├── components/
-│   ├── Sidebar.tsx
-│   ├── ChatArea.tsx
-│   ├── ChatBar.tsx
-│   ├── MessageBubble.tsx
-│   ├── ModelSelector.tsx
-│   └── StatusBadge.tsx
-├── store/
-│   └── chatStore.ts
-├── lib/
-│   ├── ollama.ts
-│   └── storage.ts
-├── hooks/
-│   └── useAutoScroll.ts
-├── types/
-│   └── chat.ts
-├── App.tsx
-└── main.tsx
+│   ├── chat/        # Chat area, input, message bubbles
+│   ├── common/      # Buttons, sliders, toggles
+│   ├── layout/      # Sidebar, top bar, right panel
+│   ├── settings/    # Settings window
+│   ├── AppLayout.tsx
+│   └── LandingPage.tsx
+├── hooks/           # Auto-scroll, shortcuts, Ollama connection
+├── lib/             # Ollama calls, search, storage
+├── store/           # Chat, settings and UI state
+└── types/
+src-tauri/           # Desktop app
 ```
